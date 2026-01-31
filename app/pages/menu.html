@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>SGR - Menú Principal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="menu">
+
+<!-- Barra superior -->
+<header class="barra-superior">
+    <div class="logo">
+        <span class="logo-icono">✖</span>
+        <span class="logo-texto">SGR</span>
+    </div>
+    <div class="barra-derecha">
+        <span class="icono">🔔</span>
+        <span class="icono">👤</span>
+    </div>
+</header>
+
+<!--contenido-->
+<main class="dashboard">
+    <!-- lado izquierdo -->
+    <section class="columna-principal">
+        <div class="tarjetas-resumen">
+            <div class="tarjeta-clara">
+                <p class="titulo-tarjeta">Pedidos Pendientes</p>
+                <h2>12</h2>
+                <span class="texto-suave">+2 que ayer</span>
+            </div>
+
+            <div class="tarjeta-clara">
+                <p class="titulo-tarjeta">Ventas del Mes</p>
+                <h2>$12,450</h2>
+                <span class="texto-suave">Objetivo mensual: $15,000</span>
+            </div>
+        </div>
+        <div class="tarjeta-clara">
+            <div class="tarjeta-header">
+                <p class="titulo-tarjeta">Último Reporte Generado</p>
+                <a href="#" class="link-verde">Ver Reporte →</a>
+            </div>
+            <div class="reporte">
+                <strong>Reporte de Ventas Semanales</strong>
+                <p class="texto-suave">Generado el 23/10/2026</p>
+            </div>
+        </div>
+        <div class="tarjeta-clara">
+            <div class="tarjeta-header">
+                <p class="titulo-tarjeta">Inventario Bajo</p>
+                <a href="#" class="link-verde">Ver todo</a>
+            </div>
+
+            <ul class="lista-inventario">
+                <li>Tomates <span class="alerta">2 Kgs restantes</span></li>
+                <li>Harina de Trigo <span class="alerta">5 Kgs restantes</span></li>
+                <li>Queso Mozzarella <span class="alerta">8 Kgs restantes</span></li>
+                <li>Aceite de Oliva <span class="alerta">3 Lts restantes</span></li>
+            </ul>
+        </div>
+
+    </section>
+
+    <!--Lateral-->
+    <aside class="columna-herramientas">
+        <h3>Herramientas</h3>
+
+        <a href="/precios" class="btn-herramienta">Cálculo de Precios</a>
+        <a href="/inventario" class="btn-herramienta">Gestión de Inventario</a>
+        <a href="/ingredientes" class="btn-herramienta">Ingredientes</a>
+        <a href="error.html" class="btn-herramienta">Proveedores</a>
+        <a href="error.html" class="btn-herramienta">Pedidos</a>
+        <a href="error.html" class="btn-herramienta">Reportes</a>
+    </aside>
+
+</main>
+
+</body>
+</html>

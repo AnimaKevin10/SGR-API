@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Usuario</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="registro.js" defer></script>
+</head>
+<body>
+<div class="contenedor-registro">
+    <h1 class="titulo-pantalla">Registro de Usuario</h1>
+    <form class="tarjeta-registro" action="/registro" method="POST">
+        <!-- Información personal -->
+        <h3 class="subtitulo">Información Personal</h3>
+        <div class="fila">
+            <div class="grupo-campo">
+                <label for="nombres">Nombres <span>*</span></label>
+                <input type="text" id="nombres" name="nombres" placeholder="Ingrese sus nombres" required>
+            </div>
+            <div class="grupo-campo">
+                <label for="apellidos">Apellidos <span>*</span></label>
+                <input type="text" id="apellidos" name="apellidos" placeholder="Ingrese sus apellidos" required>
+            </div>
+        </div>
+
+        <div class="grupo-campo">
+            <label for="cedula">Cédula <span>*</span></label>
+            <input type="text" id="cedula" name="cedula" placeholder="Ingrese su número de cédula" required>
+        </div>
+        <div class="grupo-campo">
+            <label for="fecha">Fecha de Nacimiento <span>*</span></label>
+            <input type="date" id="fecha" name="fecha" required>
+        </div>
+
+        <!-- Credenciales -->
+        <h3 class="subtitulo">Credenciales de la Cuenta</h3>
+        <div class="fila">
+            <div class="grupo-campo">
+                <label for="password">Contraseña <span>*</span></label>
+                <input type="password" id="password" name="password" placeholder="Crea una contraseña" required>
+            </div>
+            <div class="grupo-campo">
+                <label for="confirmar">Confirmar Contraseña <span>*</span></label>
+                <input type="password" id="confirmar" name="confirmar" placeholder="Confirma tu contraseña" required>
+            </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="acciones">
+            <a href="/" class="btn-cancelar">Cancelar</a>
+            <button type="submit" class="btn-guardar">Guardar</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,688 @@
+*{
+    margin: 0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/*configuracion general del body, esto afecta login y error*/
+body{
+    background:#1b1b1b;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+}
+
+
+
+/*LOGIN*/
+/*estilos de la pantalla de inicio de sesion*/
+
+.btn-registrarse{
+    position:absolute;
+    top:25px;
+    right:25px;
+    background:#18c3a8;
+    color:#000;
+    padding:8px 18px;
+    border-radius:20px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.contenedor-login{
+    background:#222;
+    width:340px;
+    padding:35px 30px;
+    border-radius:14px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,0.6);
+}
+
+.contenedor-login h2{
+    margin-bottom:25px;
+    font-size:22px;
+}
+
+/*inputs del login*/
+.campo-texto{
+    width:100%;
+    padding:12px;
+    margin-bottom:14px;
+    border-radius:10px;
+    border:none;
+    background:#2d2d2d;
+    color:#fff;
+    outline:none;
+}
+
+.campo-texto::placeholder{
+    color:#aaa;
+}
+
+/*campo de contraseña con icono*/
+.grupo-password{
+    position:relative;
+}
+
+.icono-ver{
+    position:absolute;
+    right:12px;
+    top:12px;
+    cursor:pointer;
+    opacity:0.6;
+}
+
+/*boton principal del login*/
+.btn-entrar{
+    width:100%;
+    padding:12px;
+    border-radius:12px;
+    border:none;
+    background:#18c3a8;
+    color:#000;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+    margin-top:5px;
+}
+
+.btn-entrar:hover{
+    background:#15b097;
+}
+
+/*link de recuperar contraseña*/
+.link-olvido{
+    display:block;
+    margin-top:18px;
+    font-size:13px;
+    color:#9a9a9a;
+    text-decoration:none;
+}
+
+.link-olvido:hover{
+    color:#fff;
+}
+
+
+
+
+/*REGISTRO*/
+/*pantalla de creacion de usuario*/
+
+.contenedor-registro{
+    background:#1b1b1b;
+    min-height:100vh;
+    padding:30px;
+    color:#fff;
+}
+
+.titulo-pantalla{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+/*tarjeta donde va el formulario*/
+.tarjeta-registro{
+    background:#242424;
+    padding:30px;
+    border-radius:12px;
+    max-width:900px;
+}
+
+.subtitulo{
+    font-size:15px;
+    margin-bottom:15px;
+    margin-top:10px;
+}
+
+/*filas del formulario*/
+.fila{
+    display:flex;
+    gap:20px;
+    margin-bottom:15px;
+}
+
+/*campos individuales*/
+.grupo-campo{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.grupo-campo label{
+    font-size:13px;
+    margin-bottom:6px;
+    color:#ccc;
+}
+
+.grupo-campo label span{
+    color:#18c3a8;
+}
+
+.grupo-campo input{
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    background:#2e2e2e;
+    color:#fff;
+    outline:none;
+}
+
+.grupo-campo input::placeholder{
+    color:#888;
+}
+
+/*botones de registro*/
+.acciones{
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+    margin-top:25px;
+}
+
+.btn-cancelar{
+    background:#333;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.btn-guardar{
+    background:#18c3a8;
+    color:#000;
+    padding:10px 20px;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.btn-guardar:hover{
+    background:#15b097;
+}
+
+
+
+
+/*ERROR*/
+/*pantalla de error general del sistema*/
+
+.contenedor-error{
+    background:#121212;
+    width:100vw;
+    height:100vh;
+    color:#fff;
+}
+
+.contenido-error{
+    max-width:650px;
+    margin:auto;
+    text-align:center;
+    padding:0 20px;
+}
+
+.icono-error{
+    font-size:26px;
+    opacity:0.8;
+}
+
+.contenido-error h1{
+    margin:12px 0 18px;
+    font-size:26px;
+    letter-spacing:1px;
+}
+
+/*texto del mensaje*/
+.mensaje-error{
+    font-size:14px;
+    color:#bdbdbd;
+    line-height:1.6;
+    margin-bottom:22px;
+}
+
+/*codigo del error*/
+.codigo-error{
+    background:#ffffff;
+    color:#18c3a8;
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:6px;
+    font-size:13px;
+    margin-bottom:26px;
+}
+
+.acciones-error{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+}
+
+/*botones de la pantalla error*/
+.btn-reportar,
+.btn-reintentar{
+    background:#18c3a8;
+    color:#000;
+    padding:8px 20px;
+    border-radius:20px;
+    text-decoration:none;
+    font-size:13px;
+}
+
+.btn-reportar:hover,
+.btn-reintentar:hover{
+    background:#15b097;
+}
+
+
+
+
+/*MENU*/
+/*barra superior que se reutiliza en varias pantallas*/
+
+.barra-superior{
+    background:#1e1e1e;
+    height:55px;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.logo-icono{
+    color:#18c3a8;
+    font-size:18px;
+}
+
+.logo-texto{
+    font-weight:bold;
+}
+
+.barra-derecha .icono{
+    margin-left:15px;
+    cursor:pointer;
+}
+
+/*ajuste especial cuando el body es menu*/
+body.menu{
+    display:block;
+    height:auto;
+    background:#f3f4f6;
+    color: #000;
+
+}
+
+body.menu .barra-superior{
+    width:100%;
+}
+
+body.menu .dashboard{
+    max-width:1200px;
+    margin:0 auto;
+}
+
+
+
+
+/*DASHBOARD*/
+/*estructura principal de las pantallas internas*/
+
+.dashboard{
+    display:grid;
+    grid-template-columns:2.5fr 1fr;
+    gap:20px;
+    padding:20px;
+}
+
+/*tarjetas de resumen*/
+.tarjetas-resumen{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.tarjeta-clara{
+    background:#fff;
+    color:#000;
+    border-radius:10px;
+    padding:18px;
+}
+
+.titulo-tarjeta{
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.texto-suave{
+    font-size:12px;
+    color:#666;
+}
+
+.tarjeta-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+}
+
+.link-verde{
+    color:#18c3a8;
+    font-size:13px;
+    text-decoration:none;
+}
+
+/*listas simples*/
+.lista-inventario{
+    list-style:none;
+    margin-top:10px;
+}
+
+.lista-inventario li{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.alerta{
+    color:red;
+    font-size:13px;
+}
+
+/*panel lateral*/
+.columna-herramientas{
+    background:#ffffff;
+    border-radius:10px;
+    padding:15px;
+    color:#000;
+}
+
+.columna-herramientas h3{
+    margin-bottom:15px;
+}
+
+.btn-herramienta{
+    display:block;
+    background:#1e1e1e;
+    color:#fff;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:10px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.btn-herramienta.activo,
+.btn-herramienta:hover{
+    background:#18c3a8;
+    color:#000;
+}
+
+
+
+
+/*CALCULO DE PRECIOS*/
+/*tabla principal de precios*/
+
+.tabla-precios{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    font-size:14px;
+}
+
+/*encabezados*/
+.tabla-precios thead th{
+    padding:12px 14px;
+    text-align:left;
+    font-size:13px;
+    color:#666;
+    background:#f6f6f6;
+    border-bottom:1px solid #e3e3e3;
+}
+
+.tabla-precios tbody tr{
+    background:#fff;
+}
+
+.tabla-precios tbody tr:not(:last-child){
+    border-bottom:1px solid #ededed;
+}
+
+/*celdas*/
+.tabla-precios td{
+    padding:14px;
+    vertical-align:middle;
+    color:#333;
+}
+
+/*columna resaltada*/
+.tabla-precios td.precio,
+.tabla-precios th.precio{
+    background:#e6f8f6;
+    color:#18c3a8;
+    font-weight:bold;
+}
+
+/*icono eliminar*/
+.tabla-precios td:last-child{
+    width:36px;
+    text-align:center;
+    color:#999;
+    cursor:pointer;
+}
+
+.tabla-precios td:last-child:hover{
+    color:#000;
+}
+
+/*fila para añadir*/
+.tabla-precios .fila-nueva td{
+    color:#999;
+    font-size:13px;
+}
+
+.btn-anadir{
+    margin-top:12px;
+    padding:6px 14px;
+    font-size:13px;
+}
+
+
+
+
+/*GESTION DE INVENTARIO*/
+/*alertas y tabla*/
+
+.lista-alertas{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:15px;
+}
+
+.alerta-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#f9f9f9;
+    padding:12px;
+    border-radius:8px;
+}
+
+.btn-configurar{
+    width:100%;
+    margin-top:10px;
+}
+
+/*busqueda*/
+.barra-busqueda{
+    display:flex;
+    gap:8px;
+    margin-bottom:15px;
+}
+
+/*tabla de inventario*/
+.tabla-inventario{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+}
+
+.tabla-inventario th{
+    text-align:left;
+    padding:10px;
+    background:#eafaf7;
+    color:#333;
+}
+
+.tabla-inventario td{
+    padding:10px;
+    border-bottom:1px solid #e0e0e0;
+}
+
+.estado-ok{
+    color:#18c3a8;
+    font-weight:bold;
+}
+
+.estado-critico{
+    color:#ff3b3b;
+    font-weight:bold;
+}
+/* Ventana emergente (modal) */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-contenido {
+    max-width: 400px;
+}
+/*Gestion Ingentario correcciones*/
+/* Card principal del inventario */
+.columna-principal {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.barra-busqueda input.input-panel {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    background: #f1f1f1;
+    color: #333;
+    font-size: 14px;
+}
+.barra-busqueda .btn-guardar {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+.tabla-inventario td {
+    padding: 14px 10px;
+}
+
+.alerta-item .btn-guardar {
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 20px;
+}
+
+/* ===============================
+   REGISTRO DE INGREDIENTES – FIX
+   =============================== */
+
+/* Forzar layout vertical del formulario */
+.columna-principal .tarjeta-clara:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Inputs uno debajo del otro */
+.columna-principal .input-panel {
+    width: 100%;
+    background: #f6f6f6;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Grupo de botones */
+.columna-principal .acciones {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* Botones anchos (como en el diseño bueno) */
+.columna-principal .acciones .btn-cancelar,
+.columna-principal .acciones .btn-guardar {
+    flex: 1;
+    text-align: center;
+}
+
+/* Quitar estilos "inline" heredados */
+.columna-principal input {
+    display: block;
+}
+
+/* ===============================
+   LISTA DE INGREDIENTES
+   =============================== */
+
+.columna-principal .tarjeta-clara:last-child {
+    margin-top: 20px;
+}
+
+/* Cada item como card suave */
+.columna-principal .alerta-item {
+    background: #f9f9f9;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+/* Iconos alineados a la derecha */
+.item-acciones {
+    display: flex;
+    gap: 10px;
+}
+/* Numerito verde */
+.badge-numero {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #18c3a8;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+}

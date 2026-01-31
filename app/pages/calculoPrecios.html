@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cálculo de Precios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="menu">
+<!-- Barra superior -->
+<header class="barra-superior">
+    <div class="logo">
+        <span class="logo-icono">✖</span>
+        <span class="logo-texto">SGR</span>
+    </div>
+
+    <div class="barra-derecha">
+        <span class="icono">🔔</span>
+        <span class="icono">👤</span>
+    </div>
+</header>
+<main class="dashboard">
+    <!--Contenido principal -->
+    <section class="columna-principal">
+        <div class="tarjeta-clara">
+            <table class="tabla-precios">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>C. Directos</th>
+                        <th>C. Indirectos</th>
+                        <th class="precio">Precio Sugerido</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            Espaguetis<br>
+                            <small>con Albóndigas</small>
+                        </td>
+                        <td>28.000 COP</td>
+                        <td>6.000 COP</td>
+                        <td class="precio">51.200 COP</td>
+                        <td>🗑</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Pollo al<br>
+                            <small>Horno</small>
+                        </td>
+                        <td>5.000 COP</td>
+                        <td>2.000 COP</td>
+                        <td class="precio">15.000 COP</td>
+                        <td>🗑</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Sopa de<br>
+                            <small>Mariscos</small>
+                        </td>
+                        <td>16.000 COP</td>
+                        <td>8.000 COP</td>
+                        <td class="precio">38.400 COP</td>
+                        <td>🗑</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Arroz con<br>
+                            <small>Leche</small>
+                        </td>
+                        <td>3.200 COP</td>
+                        <td>2.000 COP</td>
+                        <td class="precio">8.640 COP</td>
+                        <td>🗑</td>
+                    </tr>
+                    <!-- Fila nueva (como en el prototipo) -->
+                    <tr class="fila-nueva">
+                        <td>
+                            <input type="text" class="input-nombre" placeholder="Nombre del plato">
+                        </td>
+                        <td>
+                            <input type="number" class="input-directo" placeholder="Costo directo">
+                        </td>
+                        <td>
+                            <input type="number" class="input-indirecto" placeholder="Costo indirecto">
+                        </td>
+                        <td class="precio">0 COP</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            <button class="btn-guardar btn-anadir">Añadir</button>
+        </div>
+    </section>
+
+    <!--Panel derecho -->
+    <aside class="columna-herramientas">
+
+        <label class="label-panel">Margen de Ganancia %</label>
+        <input type="number" class="input-panel" value="20">
+
+        <div class="acciones-panel">
+            <button class="btn-cancelar">Cancelar</button>
+            <button class="btn-guardar">Calcular</button>
+        </div>
+    </aside>
+</main>
+<script src="/precios.js"></script>
+</body>
+</html>
