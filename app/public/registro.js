@@ -7,10 +7,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const nombres = form.nombres.value.trim();
         const apellidos = form.apellidos.value.trim();
-        const cedula = form.cedula.value.trim();
+        const usuario = form.cedula.value.trim(); // sigue siendo el input cédula
         const fecha = form.fecha.value;
         const password = form.password.value;
         const confirmar = form.confirmar.value;
+
+        if (!nombres || !apellidos || !usuario || !fecha || !password) {
+            alert("Complete todos los campos.");
+            return;
+        }
 
         if (password !== confirmar) {
             alert("Las contraseñas no coinciden.");
@@ -18,11 +23,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const datos = {
+            usuario,
+            password,
             nombres,
             apellidos,
-            cedula,
-            fecha,
-            password
+            fecha
         };
 
         try {
@@ -35,14 +40,16 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             const resultado = await res.json();
+
             if (res.ok) {
                 alert("Registro exitoso");
                 window.location.href = "/";
             } else {
                 alert("Error: " + (resultado.mensaje || "No se pudo registrar"));
             }
+
         } catch (error) {
-            console.error("Error de conexión :", error);
+            console.error("Error de conexión:", error);
             alert("Error de conexión con el servidor.");
         }
     });

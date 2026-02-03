@@ -8,7 +8,6 @@
 
 <body class="menu">
 
-<!-- Barra superior -->
 <header class="barra-superior">
     <div class="logo">
         <span class="logo-icono">✖</span>
@@ -25,13 +24,17 @@
     <!-- CONTENIDO PRINCIPAL -->
     <section class="columna-principal">
 
-        <!-- Barra de búsqueda -->
         <div class="barra-busqueda">
             <input type="text" class="input-panel" placeholder="Buscar artículo">
-            <button type="button" class="btn-guardar" onclick="window.location.href='/ingredientes'">+</button>
+            <button
+                    type="button"
+                    class="btn-guardar"
+                    onclick="window.location.href='/ingredientes'">
+                +
+            </button>
         </div>
 
-        <!-- Tabla de inventario -->
+        <!-- TABLA INVENTARIO -->
         <table class="tabla-inventario">
             <thead>
             <tr>
@@ -42,51 +45,23 @@
             </tr>
             </thead>
 
-            <tbody>
-            <!-- Ingrediente en estado crítico -->
-            <tr>
-                <td>Tomates</td>
-                <td>2 kg</td>
-                <td>3 kg</td>
-                <td class="estado-critico">Crítico</td>
-            </tr>
-
-            <!-- Ingrediente normal -->
-            <tr>
-                <td>Producto de prueba</td>
-                <td>5 kg</td>
-                <td>3 kg</td>
-                <td class="estado-ok">Bueno</td>
-            </tr>
+            <!-- 👇 ESTE ID ES CLAVE -->
+            <tbody id="tabla-inventario-body">
+            <!-- Se llena desde JS -->
             </tbody>
         </table>
 
     </section>
 
-    <!-- PANEL LATERAL: ALERTAS -->
+    <!-- PANEL ALERTAS -->
     <aside class="columna-herramientas">
         <div class="tarjeta-clara">
 
             <h3 class="titulo-tarjeta">Alertas de Inventario</h3>
 
-            <div class="lista-alertas">
-
-                <!-- Alerta generada por ingrediente crítico -->
-                <div class="alerta-item">
-                    <div>
-                        <strong>Tomates</strong>
-                        <p class="texto-suave">Stock crítico (2 kg)</p>
-                    </div>
-
-                    <button
-                            class="btn-guardar btn-pedir"
-                            data-ingrediente="Tomates"
-                            data-minimo="3"
-                            data-unidad="kg">
-                        Pedir
-                    </button>
-                </div>
-
+            <!-- 👇 ESTE ID ES CLAVE -->
+            <div id="lista-alertas" class="lista-alertas">
+                <!-- Se llena desde JS -->
             </div>
 
             <button class="btn-guardar btn-configurar">
@@ -98,7 +73,7 @@
 
 </main>
 
-<!-- MODAL: Solicitud de reposición -->
+<!-- MODAL PEDIDO -->
 <div class="modal" id="modalPedido" style="display:none;">
     <div class="modal-contenido tarjeta-clara">
 
@@ -120,6 +95,7 @@
 
     </div>
 </div>
+
 <script src="/gestionInventario.js"></script>
 </body>
 </html>

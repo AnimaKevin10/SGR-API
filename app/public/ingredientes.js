@@ -1,8 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
     cargarIngredientes();
 
-    document.querySelector(".btn-guardar")
-        .addEventListener("click", guardarIngrediente);
+    // ⚠️ seleccionar SOLO el botón del formulario
+    const btnGuardar = document.querySelector(
+        ".tarjeta-clara .btn-guardar"
+    );
+
+    btnGuardar.addEventListener("click", guardarIngrediente);
 });
 
 // =======================
@@ -21,14 +25,15 @@ async function cargarIngredientes() {
                 <div class="item-info">
                     <span class="badge-numero">${index + 1}</span>
                     <div>
-                        <strong>${ing.nombre} (${ing.unidad})</strong>
+                        <strong>${ing.nombre} (${ing.unidad_medida})</strong>
                         <p class="texto-suave">
-                            ${ing.costo.toLocaleString("es-CO")} COP / ${ing.cantidad} ${ing.unidad}
+                            ${ing.costo_unitario.toLocaleString("es-CO")} COP / 
+                            ${ing.stock_actual} ${ing.unidad_medida}
                         </p>
                     </div>
                 </div>
                 <div class="item-acciones">
-                    <span class="btn-eliminar" data-id="${ing.id}">🗑</span>
+                    <span class="btn-eliminar" data-id="${ing.id_ingrediente}">🗑</span>
                 </div>
             </div>
         `;
@@ -41,7 +46,7 @@ async function cargarIngredientes() {
 // GUARDAR INGREDIENTE
 // =======================
 async function guardarIngrediente() {
-    const inputs = document.querySelectorAll(".input-panel");
+    const inputs = document.querySelectorAll(".tarjeta-clara .input-panel");
 
     const nombre = inputs[0].value.trim();
     const costo = Number(inputs[1].value);
@@ -56,7 +61,12 @@ async function guardarIngrediente() {
     const res = await fetch("http://localhost:4000/api/ingredientes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nombre, costo, cantidad, unidad })
+        body: JSON.stringify({
+            nombre,
+            costo,
+            cantidad,
+            unidad
+        })
     });
 
     const resultado = await res.json();

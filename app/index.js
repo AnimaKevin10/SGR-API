@@ -15,6 +15,16 @@ app.set("port", 4000);
 app.listen(app.get("port"), () => {
     console.log(`Servidor corriendo en puerto ${app.get("port")}`);
 });
+import { pool } from "./database/connection.js";
+
+(async () => {
+    try {
+        const [rows] = await pool.query("SELECT 1");
+        console.log("✅ Conectado a MySQL correctamente");
+    } catch (error) {
+        console.error("❌ Error conectando a MySQL", error);
+    }
+})();
 
 // Configuración
 app.use(express.static(__dirname + "/public"));
@@ -55,10 +65,6 @@ app.get("/ingredientes", (req, res) => {
 app.post("/api/registro", authentication.registro);
 app.post("/api/login", authentication.login);
 
-// Inventario
-app.get("/api/inventario", inventario.listar);
-app.post("/api/inventario", inventario.agregar);
-app.get("/api/alertas", inventario.alertas);
 
 // Precios
 app.get("/api/precios", precios.listar);
@@ -67,4 +73,10 @@ app.post("/api/precios", precios.agregar);
 // INGREDIENTES
 app.get("/api/ingredientes", ingredientes.listar);
 app.post("/api/ingredientes", ingredientes.agregar);
+app.put("/api/ingredientes/:id", ingredientes.actualizarStock);
 app.delete("/api/ingredientes/:id", ingredientes.eliminar);
+
+// INVENTARIO
+app.get("/api/inventario", inventario.listar);
+app.get("/api/alertas", inventario.alertas);
+

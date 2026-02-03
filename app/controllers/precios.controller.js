@@ -1,76 +1,88 @@
-// Simulación de base de datos temporal de platos
-const platos = [
-    {
-        nombre: "Espaguetis con Albóndigas",
-        costoDirecto: 28000,
-        costoIndirecto: 6000
-    },
-    {
-        nombre: "Pollo al Horno",
-        costoDirecto: 5000,
-        costoIndirecto: 2000
-    },
-    {
-        nombre: "Sopa de Mariscos",
-        costoDirecto: 16000,
-        costoIndirecto: 8000
-    },
-    {
-        nombre: "Arroz con Leche",
-        costoDirecto: 3200,
-        costoIndirecto: 2000
-    }
-];
+import { pool } from "../database/connection.js";
 
-// Margen por defecto (puede cambiarse luego)
+// Margen por defecto
 let margenGanancia = 20;
 
-// GET /api/precios
+// =======================
+// LISTAR PLATOS
+// =======================
 async function listar(req, res) {
+    const [rows] = await pool.query(
+        `SELECT 
+            id_plato,
+            nombre,
+            costo_directo,
+            costo_indirecto
+         FROM plato
+         WHERE activo = 1`
+    );
 
-    const resultado = platos.map(plato => {
-        const costoTotal = plato.costoDirecto + plato.costoIndirecto;
+    const platos = rows.map(plato => {
+        const costoTotal = plato.costo_directo + plato.costo_indirecto;
         const precioSugerido = Math.round(
             costoTotal * (1 + margenGanancia / 100)
         );
 
         return {
+            id: plato.id_plato,
             nombre: plato.nombre,
-            costoDirecto: plato.costoDirecto,
-            costoIndirecto: plato.costoIndirecto,
+            costoDirecto: plato.costo_directo,
+            costoIndirecto: plato.costo_indirecto,
             precioSugerido
         };
     });
 
     res.status(200).json({
         margen: margenGanancia,
-        platos: resultado
+        platos
     });
+}
+
+// =======================
+// AGREGAR PLATO
+// =======================
+async function agregar(req, res) {
+    const { nombre, costoDirecto, costoIndirecto } = req.body;
+
+    if (!nombre || !costoDirecto || !costoIndirecto) {
+        return res.status(400).json({
+            mensaje: "Todos los campos son obligatorios"
+        });
+    }
+
+    try {
+        // 👉 generar ID manual
+        const [[{ maxId }]] = await pool.query(
+            "SELECT MAX(id_plato) AS maxId FROM plato"
+        );
+
+        const nuevoId = (maxId || 0) + 1;
+
+        await pool.query(
+            `INSERT INTO plato
+                 (id_plato, nombre, costo_directo, costo_indirecto, precio, activo)
+             VALUES (?, ?, ?, ?, 0, 1)`,
+            [
+                nuevoId,
+                nombre.trim(),
+                Number(costoDirecto),
+                Number(costoIndirecto)
+            ]
+        );
+
+        res.status(201).json({
+            mensaje: "Plato agregado correctamente"
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            mensaje: "Error al registrar el plato"
+        });
+    }
 }
 
 export const methods = {
     listar,
     agregar
 };
-// POST /api/precios
-async function agregar(req, res) {
-    const { nombre, costoDirecto, costoIndirecto } = req.body;
-
-    if (!nombre || costoDirecto === undefined || costoIndirecto === undefined) {
-        return res.status(400).json({
-            status: "Error",
-            mensaje: "Todos los campos son obligatorios"
-        });
-    }
-
-    platos.push({
-        nombre: nombre.trim(),
-        costoDirecto: Number(costoDirecto),
-        costoIndirecto: Number(costoIndirecto)
-    });
-
-    res.status(201).json({
-        status: "OK",
-        mensaje: "Plato agregado correctamente"
-    });
-}

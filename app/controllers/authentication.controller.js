@@ -1,50 +1,88 @@
-// Simulación de base de datos temporal
-const usuarios = [
-    {
-        cedula: "1",
-        nombres: "a",
-        apellidos: "a",
-        fecha: "2000-01-01",
-        password: "1234"
-    }
-];
+import { pool } from "../database/connection.js";
 
-// Controladores de autenticación
+// LOGIN
 async function login(req, res) {
-    const { cedula, password } = req.body;
+    const { usuario, password } = req.body;
 
-    if (!cedula || !password) {
-        return res.status(400).json({ status: "Error", mensaje: "Faltan campos obligatorios" });
+    if (!usuario || !password) {
+        return res.status(400).json({
+            status: "Error",
+            mensaje: "Faltan campos obligatorios"
+        });
     }
+    try {
+        const [rows] = await pool.query(
+            `SELECT * FROM auth_usuario
+             WHERE usuario = ? AND password = ? AND activo = 1`,
+            [usuario.trim(), password]
+        );
 
-    const usuarioEncontrado = usuarios.find(
-        u => u.cedula.trim() === cedula.trim() && u.password === password
-    );
+        if (rows.length === 0) {
+            return res.status(401).json({
+                status: "Error",
+                mensaje: "Credenciales inválidas"
+            });
+        }
 
-    if (!usuarioEncontrado) {
-        return res.status(401).json({ status: "Error", mensaje: "Credenciales inválidas" });
+        res.status(200).json({
+            status: "OK",
+            mensaje: "Inicio de sesión exitoso"
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            status: "Error",
+            mensaje: "Error en el login"
+        });
     }
-
-    res.status(200).json({ status: "OK", mensaje: "Inicio de sesión exitoso" });
 }
 
+// REGISTRO
 async function registro(req, res) {
-    const { nombres, apellidos, cedula, fecha, password } = req.body;
+    const { usuario, password, nombres, apellidos, fecha } = req.body;
 
-    if (!nombres || !apellidos || !cedula || !fecha || !password) {
-        return res.status(400).json({ status: "Error", mensaje: "Todos los campos son obligatorios" });
+    if (!usuario || !password || !nombres || !apellidos || !fecha) {
+        return res.status(400).json({
+            status: "Error",
+            mensaje: "Todos los campos son obligatorios"
+        });
     }
 
-    const yaExiste = usuarios.find(u => u.cedula.trim() === cedula.trim());
-    if (yaExiste) {
-        return res.status(400).json({ status: "Error", mensaje: "Ya existe un usuario con esa cédula" });
-    }
+    try {
+        // verificar si ya existe
+        const [existe] = await pool.query(
+            "SELECT id_auth FROM auth_usuario WHERE usuario = ?",
+            [usuario.trim()]
+        );
 
-    usuarios.push({ nombres, apellidos, cedula: cedula.trim(), fecha, password });
-    res.status(201).json({ status: "OK", mensaje: "Usuario registrado correctamente" });
+        if (existe.length > 0) {
+            return res.status(400).json({
+                status: "Error",
+                mensaje: "El usuario ya existe"
+            });
+        }
+
+        await pool.query(
+            `INSERT INTO auth_usuario
+                 (usuario, password, nombres, apellidos, fecha_nacimiento)
+             VALUES (?, ?, ?, ?, ?)`,
+            [usuario.trim(), password, nombres, apellidos, fecha]
+        );
+
+        res.status(201).json({
+            status: "OK",
+            mensaje: "Usuario registrado correctamente"
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            status: "Error",
+            mensaje: "Error al registrar usuario"
+        });
+    }
 }
-
-// Exportar los métodos para usarlos en rutas
 export const methods = {
     login,
     registro
